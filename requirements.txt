@@ -1,0 +1,17 @@
+# Dépendances pour l'application de traitement d'images médicales DICOM
+pydicom>=2.4.0
+numpy>=1.24.0
+matplotlib>=3.7.0
+scipy>=1.10.0
+SimpleITK>=2.3.0
+Pillow>=10.0.0
+PyQt5>=5.15.0
+vtk>=9.2.0
+pyvista>=0.43.0
+scikit-image>=0.21.0
+# Database dependencies for DICOM metadata storage
+sqlalchemy>=2.0.0
+hypothesis>=6.82.0
+pytest>=7.4.0
+psycopg2-binary>=2.9.0
+pymysql>=1.1.0

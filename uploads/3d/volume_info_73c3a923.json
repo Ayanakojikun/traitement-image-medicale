@@ -1,0 +1,15 @@
+{
+  "instance_id": "73c3a923-e8dde50a-4ae01b1a-9d7750fd-dfd94640",
+  "shape": [
+    147,
+    896,
+    732
+  ],
+  "spacing": 7.0,
+  "threshold": 300.0,
+  "mode": "surface",
+  "frames": 21,
+  "min_value": 2.0547945499420166,
+  "max_value": 255.0,
+  "voxel_data_b64": null
+}
