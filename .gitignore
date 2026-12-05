@@ -9,3 +9,18 @@ Lib/
 *.log
 data/
 models/*.h5
+
+# Environnement Windows (venv créé dans le projet)
+Scripts/
+Include/
+pyvenv.cfg
+
+# Fichiers générés par l'application web
+uploads/dicom/*
+uploads/3d/*
+!uploads/dicom/.gitkeep
+!uploads/3d/.gitkeep
+
+.pytest_cache/
+.hypothesis/
+.kiro/

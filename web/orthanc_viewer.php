@@ -10,7 +10,7 @@ $studyId = $_GET['study'] ?? null;
 
 // If no study given, try to load the first available study from Orthanc
 if (!$studyId || $studyId === 'null') {
-    $ch = curl_init('http://localhost:8042/studies');
+    $ch = curl_init(ORTHANC_URL . '/studies');
     curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 5]);
     $studies = json_decode(curl_exec($ch), true) ?? [];
     curl_close($ch);
@@ -30,7 +30,7 @@ if (!$studyId || $studyId === 'null') {
 $studyRes = orthanc("/studies/$studyId");
 if ($studyRes['code'] !== 200) {
     // Try finding the study by listing all
-    $ch = curl_init('http://localhost:8042/studies');
+    $ch = curl_init(ORTHANC_URL . '/studies');
     curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 5]);
     $studies = json_decode(curl_exec($ch), true) ?? [];
     curl_close($ch);

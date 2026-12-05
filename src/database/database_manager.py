@@ -9,10 +9,11 @@ import logging
 import time
 import os
 from typing import Dict, Any, List, Optional, Tuple
-from datetime import datetime
+from datetime import datetime, timezone
 from sqlalchemy import (
     create_engine, Table, Column, Integer, String, Float, DateTime, 
-    MetaData, Index, UniqueConstraint, text, select, and_, or_
+    MetaData, Index, UniqueConstraint, text, select, and_, or_,
+    inspect
 )
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError, OperationalError
@@ -113,7 +114,7 @@ class DatabaseManager:
         """
         try:
             # Check if table already exists
-            inspector = self.engine.dialect.get_inspector(self.engine)
+            inspector = inspect(self.engine)
             if 'dicom_images' in inspector.get_table_names():
                 logger.info("Schema already exists, verifying compatibility")
                 # Verify schema compatibility by checking key columns
@@ -181,7 +182,7 @@ class DatabaseManager:
             'window_center': metadata.get('window_center'),
             'window_width': metadata.get('window_width'),
             'file_path': file_path,
-            'import_timestamp': datetime.utcnow()
+            'import_timestamp': datetime.now(timezone.utc).replace(tzinfo=None)
         }
         
         try:

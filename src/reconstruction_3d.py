@@ -10,9 +10,7 @@ Implémentation:
 
 import numpy as np
 import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
 from typing import Tuple, Optional
-import pyvista as pv
 
 
 class Reconstruction3D:
@@ -145,6 +143,7 @@ class Reconstruction3D:
             spacing: Espacement entre voxels
             opacity: Type d'opacité ('linear', 'sigmoid', etc.)
         """
+        import pyvista as pv  # optionnel : rendu 3D interactif (VTK)
         # Créer grid PyVista
         grid = pv.ImageData()
         grid.dimensions = np.array(volume.shape) + 1
@@ -173,6 +172,7 @@ class Reconstruction3D:
             color: Couleur de la surface
             opacity: Opacité
         """
+        import pyvista as pv  # optionnel : rendu 3D interactif (VTK)
         from skimage import measure
         
         if threshold is None:
