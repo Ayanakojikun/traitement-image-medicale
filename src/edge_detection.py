@@ -6,7 +6,7 @@ Implémentation:
 """
 
 import numpy as np
-from scipy import ndimage
+from typing import Tuple
 from src.spatial_filters import SpatialFilters
 
 

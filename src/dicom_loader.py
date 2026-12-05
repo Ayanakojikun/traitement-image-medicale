@@ -10,9 +10,7 @@ Objectifs:
 import pydicom
 import numpy as np
 import os
-from pathlib import Path
 from typing import Dict, List, Tuple
-import SimpleITK as sitk
 
 
 class DICOMDatabase:
